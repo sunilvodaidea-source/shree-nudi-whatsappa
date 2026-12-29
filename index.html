@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ಶ್ರೀ ನುಡಿ - ದಿನಕ್ಕೊಂದು ಸಂದೇಶ</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:system-ui,-apple-system,sans-serif;
+  background:radial-gradient(circle at top,#3b1206,#120502 70%);
+  color:#2b1605;
+  padding:20px 14px 110px;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+
+.frame{
+  width:100%;
+  max-width:500px;
+  background:linear-gradient(180deg,#fffaf0,#f7e5c4);
+  border:3px solid #d49b27;
+  border-radius:24px;
+  padding:22px 18px;
+  box-shadow:0 16px 40px rgba(0,0,0,0.45);
+  position:relative;
+}
+
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:14px;
+}
+
+.badge{
+  background:#5c1a07;
+  color:#ffd76a;
+  font-size:13px;
+  font-weight:bold;
+  padding:5px 12px;
+  border-radius:999px;
+  border:1px solid #d49b27;
+}
+
+.brand-wrap{
+  text-align:center;
+  margin-bottom:16px;
+}
+
+.brand{
+  display:inline-block;
+  font-size:32px;
+  font-weight:800;
+  color:#5c1a07;
+  background:linear-gradient(90deg,#ffd76a,#f4b42c,#ffd76a);
+  padding:6px 28px;
+  border-radius:999px;
+  border:2px solid #8c4a12;
+  box-shadow:0 4px 12px rgba(92,26,7,0.18);
+}
+
+.sub{
+  margin-top:6px;
+  font-size:14px;
+  color:#7a3e10;
+  font-weight:600;
+}
+
+.portrait-box{
+  width:165px;
+  aspect-ratio:3/4;
+  margin:0 auto 18px;
+  border-radius:18px;
+  padding:5px;
+  background:linear-gradient(135deg,#ffd76a,#b87914);
+  box-shadow:0 8px 20px rgba(0,0,0,0.18);
+}
+
+.portrait-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:14px;
+  display:block;
+  background:#fff;
+}
+
+.quote-box{
+  background:#fff;
+  border-left:5px solid #c86414;
+  border-right:1px solid #e6c585;
+  border-top:1px solid #e6c585;
+  border-bottom:1px solid #e6c585;
+  border-radius:16px;
+  padding:16px 14px;
+  margin-bottom:14px;
+}
+
+.quote-text{
+  width:100%;
+  min-height:135px;
+  border:0;
+  outline:0;
+  resize:vertical;
+  background:transparent;
+  font-family:inherit;
+  font-size:19px;
+  line-height:1.75;
+  color:#2b1605;
+  font-weight:600;
+  text-align:center;
+}
+
+.author-row{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px dashed #dfb973;
+}
+
+.author-row span{
+  font-size:14px;
+  color:#7a3e10;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.author-input{
+  flex:1;
+  border:1px solid #d49b27;
+  background:#fffdf7;
+  border-radius:10px;
+  padding:7px 10px;
+  font-size:15px;
+  color:#5c1a07;
+  font-weight:700;
+  outline:none;
+}
+
+.preset-row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-bottom:14px;
+}
+
+.preset-btn{
+  border:1px solid #b87914;
+  background:#fff3d6;
+  color:#5c1a07;
+  font-size:13px;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:999px;
+  cursor:pointer;
+}
+
+.preset-btn:active{transform:scale(.97)}
+
+.footer-note{
+  text-align:center;
+  font-size:13px;
+  color:#6d3a0e;
+  font-weight:600;
+}
+
+.dock{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  background:rgba(24,8,3,0.95);
+  border-top:2px solid #d49b27;
+  padding:10px 12px;
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:8px;
+  z-index:20;
+}
+
+.dock button{
+  border:0;
+  border-radius:12px;
+  padding:13px 8px;
+  font-size:15px;
+  font-weight:800;
+  color:#fff;
+  cursor:pointer;
+}
+
+.btn-wa{background:#25D366;color:#082412 !important}
+.btn-copy{background:#d49b27;color:#2b1605 !important}
+.btn-share{background:#e87512}
+
+.dock button:active{transform:scale(.97)}
+</style>
+</head>
+
+<body>
+
+<div class="frame">
+  <div class="top-bar">
+    <div class="badge" id="todayBadge">ಇಂದಿನ ನುಡಿ</div>
+    <div class="badge">ಚಿನ್ವತ</div>
+  </div>
+
+  <div class="brand-wrap">
+    <div class="brand">✦ ಶ್ರೀ ನುಡಿ ✦</div>
+    <div class="sub">ದಿನಕ್ಕೊಂದು ಆಧ್ಯಾತ್ಮಿಕ ಸಂದೇಶ</div>
+  </div>
+
+  <!-- GitHub / Vercel root ನಲ್ಲಿ ನಿಮ್ಮ ಫೋಟೋ (ಉದಾ: /sri-nudi.jpg) ಇಡಿ -->
+  <div class="portrait-box">
+    <img src="/sri-nudi.jpg" alt="ಶ್ರೀ ನುಡಿ" onerror="this.style.display='none'">
+  </div>
+
+  <div class="quote-box">
+    <textarea id="quoteInput" class="quote-text" aria-label="ದಿನದ ಸಂದೇಶ">ಯಾರೂ ಈ ಜಗತ್ತಿನಲ್ಲಿ ಎಂದೆಂದಿಗೂ ದುಃಖಿಗಳಾಗಿ ಉಳಿಯುವುದಿಲ್ಲ. ಪ್ರತಿಯೊಂದು ಕರ್ಮವೂ ತನ್ನ ಫಲವನ್ನು ನೀಡುತ್ತದೆ; ತಕ್ಕ ಸಮಯದಲ್ಲಿ ಒಳ್ಳೆಯ ಕಾಲ ಬಂದೇ ಬರುತ್ತದೆ.</textarea>
+
+    <div class="author-row">
+      <span>— ನುಡಿ:</span>
+      <input id="authorInput" class="author-input" type="text" value="ಶ್ರೀ ಮಾತೆ ಶಾರದಾದೇವಿ">
+    </div>
+  </div>
+
+  <div class="preset-row">
+    <button type="button" class="preset-btn" onclick="setQuote('ಶಾಂತಿ ಮತ್ತು ಪ್ರೇಮ ಇರುವಲ್ಲಿ ದೇವರ ಸಾನಿಧ್ಯವಿರುತ್ತದೆ.', 'ಶ್ರೀ ರಾಮಕೃಷ್ಣ ಪರಮಹಂಸರು')">ರಾಮಕೃಷ್ಣ ನುಡಿ</button>
+    <button type="button" class="preset-btn" onclick="setQuote('ನಿನ್ನನ್ನು ನೀನು ಅರಿತರೆ, ಇಡೀ ಜಗತ್ತಿನ ಸತ್ಯವೇ ಅರಿವಾಗುತ್ತದೆ.', 'ಶ್ರೀ ರಮಣ ಮಹರ್ಷಿ')">ರಮಣ ನುಡಿ</button>
+    <button type="button" class="preset-btn" onclick="setQuote('ಯಾರೂ ಈ ಜಗತ್ತಿನಲ್ಲಿ ಎಂದೆಂದಿಗೂ ದುಃಖಿಗಳಾಗಿ ಉಳಿಯುವುದಿಲ್ಲ. ಪ್ರತಿಯೊಂದು ಕರ್ಮವೂ ತನ್ನ ಫಲವನ್ನು ನೀಡುತ್ತದೆ; ತಕ್ಕ ಸಮಯದಲ್ಲಿ ಒಳ್ಳೆಯ ಕಾಲ ಬಂದೇ ಬರುತ್ತದೆ.', 'ಶ್ರೀ ಮಾತೆ ಶಾರದಾದೇವಿ')">ಶಾರದಾ ನುಡಿ</button>
+  </div>
+
+  <div class="footer-note">
+    ಮೇಲಿನ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ನೇರವಾಗಿ ಬರೆದು ದಿನಕ್ಕೊಂದು ಸಂದೇಶ ಕಳುಹಿಸಿ
+  </div>
+</div>
+
+<div class="dock">
+  <button type="button" class="btn-wa" onclick="sendWhatsApp()">🟢 WhatsApp ಕಳುಹಿಸಿ</button>
+  <button type="button" class="btn-copy" onclick="copyMessage()">📋 ಕಾಪಿ</button>
+  <button type="button" class="btn-share" onclick="nativeShare()">📤 Share</button>
+</div>
+
+<script>
+const todayBadge = document.getElementById("todayBadge");
+const now = new Date();
+todayBadge.textContent = now.toLocaleDateString("kn-IN", {
+  day: "numeric",
+  month: "short",
+  year: "numeric"
+});
+
+function buildMessage() {
+  const quote = document.getElementById("quoteInput").value.trim();
+  const author = document.getElementById("authorInput").value.trim();
+  const dateStr = now.toLocaleDateString("kn-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+  return (
+    "✦ *ಶ್ರೀ ನುಡಿ* ✦\n" +
+    "🗓️ " + dateStr + "\n\n" +
+    "“" + quote + "”\n" +
+    (author ? "— *" + author + "*\n\n" : "\n") +
+    "ಚಿನ್ವತ"
+  );
+}
+
+function sendWhatsApp() {
+  const msg = buildMessage();
+  window.open(
+    "https://wa.me/?text=" + encodeURIComponent(msg),
+    "_blank",
+    "noopener,noreferrer"
+  );
+}
+
+async function copyMessage() {
+  const msg = buildMessage();
+  try {
+    await navigator.clipboard.writeText(msg);
+    alert("ಶ್ರೀ ನುಡಿ ಸಂದೇಶ ಕಾಪಿಯಾಗಿದೆ!");
+  } catch (e) {
+    prompt("ಈ ಸಂದೇಶವನ್ನು ಕಾಪಿ ಮಾಡಿ:", msg);
+  }
+}
+
+async function nativeShare() {
+  const msg = buildMessage();
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "ಶ್ರೀ ನುಡಿ",
+        text: msg
+      });
+      return;
+    } catch (e) {}
+  }
+  sendWhatsApp();
+}
+</script>
+
+</body>
+</html>
