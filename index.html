@@ -14,11 +14,68 @@ body{
   font-family:system-ui,-apple-system,sans-serif;
   background:radial-gradient(circle at top,#3b1206,#120502 70%);
   color:#2b1605;
-  padding:20px 14px 110px;
+  padding:16px 12px 110px;
   min-height:100vh;
   display:flex;
-  justify-content:center;
-  align-items:flex-start;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+}
+
+.controls{
+  width:100%;
+  max-width:500px;
+  background:#fffaf0;
+  border:2px solid #d49b27;
+  border-radius:16px;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.controls label{
+  font-size:13px;
+  font-weight:700;
+  color:#5c1a07;
+}
+
+.ctrl-row{
+  display:flex;
+  gap:8px;
+}
+
+.ctrl-input{
+  flex:1;
+  border:1px solid #d49b27;
+  border-radius:10px;
+  padding:8px 10px;
+  font-size:14px;
+  outline:none;
+}
+
+.ctrl-btn{
+  border:0;
+  background:#5c1a07;
+  color:#ffd76a;
+  font-weight:700;
+  font-size:13px;
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+.file-btn{
+  display:inline-block;
+  text-align:center;
+  background:#b87914;
+  color:#fff;
+  font-weight:700;
+  font-size:14px;
+  padding:9px 12px;
+  border-radius:10px;
+  cursor:pointer;
 }
 
 .frame{
@@ -74,13 +131,16 @@ body{
 }
 
 .portrait-box{
-  width:165px;
-  aspect-ratio:3/4;
+  width:170px;
+  height:220px;
   margin:0 auto 18px;
   border-radius:18px;
   padding:5px;
   background:linear-gradient(135deg,#ffd76a,#b87914);
   box-shadow:0 8px 20px rgba(0,0,0,0.18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
 .portrait-box img{
@@ -99,77 +159,42 @@ body{
   border-top:1px solid #e6c585;
   border-bottom:1px solid #e6c585;
   border-radius:16px;
-  padding:16px 14px;
-  margin-bottom:14px;
+  padding:18px 14px;
 }
 
 .quote-text{
   width:100%;
-  min-height:135px;
+  min-height:130px;
   border:0;
   outline:0;
-  resize:none;
+  resize:vertical;
   background:transparent;
   font-family:inherit;
   font-size:19px;
-  line-height:1.75;
+  line-height:1.8;
   color:#2b1605;
   font-weight:600;
   text-align:center;
 }
 
-.author-row{
-  display:flex;
-  gap:8px;
-  align-items:center;
-  margin-top:10px;
-  padding-top:10px;
-  border-top:1px dashed #dfb973;
-}
-
-.author-row span{
-  font-size:14px;
-  color:#7a3e10;
-  font-weight:700;
-  white-space:nowrap;
-}
-
-.author-input{
-  flex:1;
-  border:1px solid #d49b27;
-  background:#fffdf7;
-  border-radius:10px;
-  padding:7px 10px;
-  font-size:15px;
-  color:#5c1a07;
-  font-weight:700;
-  outline:none;
-}
-
-.preset-row{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  justify-content:center;
-  margin-bottom:14px;
-}
-
-.preset-btn{
-  border:1px solid #b87914;
-  background:#fff3d6;
-  color:#5c1a07;
-  font-size:13px;
-  font-weight:700;
-  padding:6px 12px;
-  border-radius:999px;
-  cursor:pointer;
-}
-
-.footer-note{
-  text-align:center;
-  font-size:13px;
-  color:#6d3a0e;
+/* ಚಿತ್ರ ತೆಗೆಯುವಾಗ ಕಟ್ ಆಗದಂತೆ ತೋರಿಸುವ div */
+.quote-render{
+  display:none;
+  font-size:19px;
+  line-height:1.8;
+  color:#2b1605;
   font-weight:600;
+  text-align:center;
+  white-space:pre-wrap;
+  word-wrap:break-word;
+}
+
+.exporting .quote-text{
+  display:none !important;
+}
+
+.exporting .quote-render{
+  display:block !important;
 }
 
 .dock{
@@ -198,18 +223,23 @@ body{
 
 .btn-wa{background:#25D366;color:#082412 !important}
 .btn-dl{background:#d49b27;color:#2b1605 !important}
-
-/* ಚಿತ್ರ ರೆಂಡರ್ ಮಾಡುವಾಗ ನಿಯಂತ್ರಣಗಳು ಕಾಣಿಸದಂತೆ */
-.exporting .preset-row,
-.exporting .footer-note,
-.exporting .dock{
-  display:none !important;
-}
 </style>
 </head>
 
 <body>
 
+<!-- ಫೋಟೋ ಅಟಾಚ್ ಮಾಡುವ ಬಾಕ್ಸ್ (ಇದು ಚಿತ್ರದಲ್ಲಿ ಬರುವುದಿಲ್ಲ) -->
+<div class="controls">
+  <label for="imgUrlInput">ಫೋಟೋ ಲಿಂಕ್ (ನೇರ .jpg/.png URL ಹಾಕಿ):</label>
+  <div class="ctrl-row">
+    <input id="imgUrlInput" class="ctrl-input" type="url" placeholder="https://.../photo.jpg">
+    <button type="button" class="ctrl-btn" onclick="applyPhotoUrl()">ಹಾಕಿ</button>
+  </div>
+  <label class="file-btn" for="imgFileInput">📁 ಅಥವಾ ಗ್ಯಾಲರಿಯಿಂದ ಫೋಟೋ ಆಯ್ಕೆ ಮಾಡಿ</label>
+  <input id="imgFileInput" type="file" accept="image/*" style="display:none" onchange="loadLocalPhoto(event)">
+</div>
+
+<!-- WhatsApp ಗೆ ಹೋಗುವ ಕಾರ್ಡ್ -->
 <div class="frame" id="captureCard">
   <div class="top-bar">
     <div class="badge" id="todayBadge">ಇಂದಿನ ನುಡಿ</div>
@@ -221,27 +251,13 @@ body{
     <div class="sub">ದಿನಕ್ಕೊಂದು ಆಧ್ಯಾತ್ಮಿಕ ಸಂದೇಶ</div>
   </div>
 
-  <div class="portrait-box">
-    <img id="portraitImg" src="/sri-nudi.jpg" alt="ಶ್ರೀ ನುಡಿ" crossorigin="anonymous" onerror="this.style.display='none'">
+  <div class="portrait-box" id="portraitBox" style="display:none">
+    <img id="portraitImg" alt="ಶ್ರೀ ನುಡಿ" crossorigin="anonymous">
   </div>
 
   <div class="quote-box">
     <textarea id="quoteInput" class="quote-text" aria-label="ದಿನದ ಸಂದೇಶ">ಯಾರೂ ಈ ಜಗತ್ತಿನಲ್ಲಿ ಎಂದೆಂದಿಗೂ ದುಃಖಿಗಳಾಗಿ ಉಳಿಯುವುದಿಲ್ಲ. ಪ್ರತಿಯೊಂದು ಕರ್ಮವೂ ತನ್ನ ಫಲವನ್ನು ನೀಡುತ್ತದೆ; ತಕ್ಕ ಸಮಯದಲ್ಲಿ ಒಳ್ಳೆಯ ಕಾಲ ಬಂದೇ ಬರುತ್ತದೆ.</textarea>
-
-    <div class="author-row">
-      <span>— ನುಡಿ:</span>
-      <input id="authorInput" class="author-input" type="text" value="ಶ್ರೀ ಮಾತೆ ಶಾರದಾದೇವಿ">
-    </div>
-  </div>
-
-  <div class="preset-row">
-    <button type="button" class="preset-btn" onclick="setQuote('ಶಾಂತಿ ಮತ್ತು ಪ್ರೇಮ ಇರುವಲ್ಲಿ ದೇವರ ಸಾನಿಧ್ಯವಿರುತ್ತದೆ.', 'ಶ್ರೀ ರಾಮಕೃಷ್ಣ ಪರಮಹಂಸರು')">ರಾಮಕೃಷ್ಣ ನುಡಿ</button>
-    <button type="button" class="preset-btn" onclick="setQuote('ನಿನ್ನನ್ನು ನೀನು ಅರಿತರೆ, ಇಡೀ ಜಗತ್ತಿನ ಸತ್ಯವೇ ಅರಿವಾಗುತ್ತದೆ.', 'ಶ್ರೀ ರಮಣ ಮಹರ್ಷಿ')">ರಮಣ ನುಡಿ</button>
-    <button type="button" class="preset-btn" onclick="setQuote('ಯಾರೂ ಈ ಜಗತ್ತಿನಲ್ಲಿ ಎಂದೆಂದಿಗೂ ದುಃಖಿಗಳಾಗಿ ಉಳಿಯುವುದಿಲ್ಲ. ಪ್ರತಿಯೊಂದು ಕರ್ಮವೂ ತನ್ನ ಫಲವನ್ನು ನೀಡುತ್ತದೆ; ತಕ್ಕ ಸಮಯದಲ್ಲಿ ಒಳ್ಳೆಯ ಕಾಲ ಬಂದೇ ಬರುತ್ತದೆ.', 'ಶ್ರೀ ಮಾತೆ ಶಾರದಾದೇವಿ')">ಶಾರದಾ ನುಡಿ</button>
-  </div>
-
-  <div class="footer-note">
-    ಬಟನ್ ಒತ್ತಿದಾಗ ಈ ಕಾರ್ಡ್ ಚಿತ್ರವಾಗಿ ಸಿದ್ಧವಾಗುತ್ತದೆ
+    <div id="quoteRender" class="quote-render"></div>
   </div>
 </div>
 
@@ -258,12 +274,35 @@ document.getElementById("todayBadge").textContent = now.toLocaleDateString("kn-I
   year: "numeric"
 });
 
-function setQuote(quote, author) {
-  document.getElementById("quoteInput").value = quote;
-  document.getElementById("authorInput").value = author;
+const portraitBox = document.getElementById("portraitBox");
+const portraitImg = document.getElementById("portraitImg");
+
+function applyPhotoUrl() {
+  const url = document.getElementById("imgUrlInput").value.trim();
+  if (!url) return;
+  if (url.includes("mega.nz")) {
+    alert("MEGA ಲಿಂಕ್ ನೇರವಾಗಿ ಫೋಟೋ ತೋರಿಸುವುದಿಲ್ಲ. ದಯವಿಟ್ಟು 'ಗ್ಯಾಲರಿಯಿಂದ ಫೋಟೋ ಆಯ್ಕೆ ಮಾಡಿ' ಬಟನ್ ಬಳಸಿ ಅಥವಾ ನೇರ .jpg/.png ಲಿಂಕ್ ಹಾಕಿ.");
+    return;
+  }
+  portraitImg.src = url;
+  portraitBox.style.display = "flex";
+}
+
+function loadLocalPhoto(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    portraitImg.src = e.target.result;
+    portraitBox.style.display = "flex";
+  };
+  reader.readAsDataURL(file);
 }
 
 async function createCardBlob() {
+  const quoteText = document.getElementById("quoteInput").value.trim();
+  document.getElementById("quoteRender").textContent = quoteText;
+
   document.body.classList.add("exporting");
   const card = document.getElementById("captureCard");
   try {
@@ -299,7 +338,6 @@ async function shareCardImage() {
     } catch (e) {}
   }
 
-  // ಡೆಸ್ಕ್‌ಟಾಪ್ / ನೇರ ಫೈಲ್ ಶೇರ್ ಬೆಂಬಲಿಸದಿದ್ದರೆ PNG ಡೌನ್‌ಲೋಡ್
   triggerDownload(blob);
   alert("ಚಿತ್ರ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ (sri-nudi.png). WhatsApp ತೆರೆದು ಕಳುಹಿಸಿ.");
 }
