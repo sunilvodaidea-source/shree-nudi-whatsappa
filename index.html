@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ಶ್ರೀ ನುಡಿ - ದಿನಕ್ಕೊಂದು ಸಂದೇಶ</title>
 
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 
@@ -27,7 +29,6 @@ body{
   border-radius:24px;
   padding:22px 18px;
   box-shadow:0 16px 40px rgba(0,0,0,0.45);
-  position:relative;
 }
 
 .top-bar{
@@ -107,7 +108,7 @@ body{
   min-height:135px;
   border:0;
   outline:0;
-  resize:vertical;
+  resize:none;
   background:transparent;
   font-family:inherit;
   font-size:19px;
@@ -164,8 +165,6 @@ body{
   cursor:pointer;
 }
 
-.preset-btn:active{transform:scale(.97)}
-
 .footer-note{
   text-align:center;
   font-size:13px;
@@ -182,7 +181,7 @@ body{
   border-top:2px solid #d49b27;
   padding:10px 12px;
   display:grid;
-  grid-template-columns:2fr 1fr 1fr;
+  grid-template-columns:2fr 1fr;
   gap:8px;
   z-index:20;
 }
@@ -198,16 +197,20 @@ body{
 }
 
 .btn-wa{background:#25D366;color:#082412 !important}
-.btn-copy{background:#d49b27;color:#2b1605 !important}
-.btn-share{background:#e87512}
+.btn-dl{background:#d49b27;color:#2b1605 !important}
 
-.dock button:active{transform:scale(.97)}
+/* ಚಿತ್ರ ರೆಂಡರ್ ಮಾಡುವಾಗ ನಿಯಂತ್ರಣಗಳು ಕಾಣಿಸದಂತೆ */
+.exporting .preset-row,
+.exporting .footer-note,
+.exporting .dock{
+  display:none !important;
+}
 </style>
 </head>
 
 <body>
 
-<div class="frame">
+<div class="frame" id="captureCard">
   <div class="top-bar">
     <div class="badge" id="todayBadge">ಇಂದಿನ ನುಡಿ</div>
     <div class="badge">ಚಿನ್ವತ</div>
@@ -218,9 +221,8 @@ body{
     <div class="sub">ದಿನಕ್ಕೊಂದು ಆಧ್ಯಾತ್ಮಿಕ ಸಂದೇಶ</div>
   </div>
 
-  <!-- GitHub / Vercel root ನಲ್ಲಿ ನಿಮ್ಮ ಫೋಟೋ (ಉದಾ: /sri-nudi.jpg) ಇಡಿ -->
   <div class="portrait-box">
-    <img src="/sri-nudi.jpg" alt="ಶ್ರೀ ನುಡಿ" onerror="this.style.display='none'">
+    <img id="portraitImg" src="/sri-nudi.jpg" alt="ಶ್ರೀ ನುಡಿ" crossorigin="anonymous" onerror="this.style.display='none'">
   </div>
 
   <div class="quote-box">
@@ -239,74 +241,82 @@ body{
   </div>
 
   <div class="footer-note">
-    ಮೇಲಿನ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ನೇರವಾಗಿ ಬರೆದು ದಿನಕ್ಕೊಂದು ಸಂದೇಶ ಕಳುಹಿಸಿ
+    ಬಟನ್ ಒತ್ತಿದಾಗ ಈ ಕಾರ್ಡ್ ಚಿತ್ರವಾಗಿ ಸಿದ್ಧವಾಗುತ್ತದೆ
   </div>
 </div>
 
 <div class="dock">
-  <button type="button" class="btn-wa" onclick="sendWhatsApp()">🟢 WhatsApp ಕಳುಹಿಸಿ</button>
-  <button type="button" class="btn-copy" onclick="copyMessage()">📋 ಕಾಪಿ</button>
-  <button type="button" class="btn-share" onclick="nativeShare()">📤 Share</button>
+  <button type="button" class="btn-wa" onclick="shareCardImage()">🟢 WhatsApp ಗೆ ಚಿತ್ರ ಕಳುಹಿಸಿ</button>
+  <button type="button" class="btn-dl" onclick="downloadCardImage()">⬇️ PNG ಉಳಿಸಿ</button>
 </div>
 
 <script>
-const todayBadge = document.getElementById("todayBadge");
 const now = new Date();
-todayBadge.textContent = now.toLocaleDateString("kn-IN", {
+document.getElementById("todayBadge").textContent = now.toLocaleDateString("kn-IN", {
   day: "numeric",
   month: "short",
   year: "numeric"
 });
 
-function buildMessage() {
-  const quote = document.getElementById("quoteInput").value.trim();
-  const author = document.getElementById("authorInput").value.trim();
-  const dateStr = now.toLocaleDateString("kn-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-  });
-
-  return (
-    "✦ *ಶ್ರೀ ನುಡಿ* ✦\n" +
-    "🗓️ " + dateStr + "\n\n" +
-    "“" + quote + "”\n" +
-    (author ? "— *" + author + "*\n\n" : "\n") +
-    "ಚಿನ್ವತ"
-  );
+function setQuote(quote, author) {
+  document.getElementById("quoteInput").value = quote;
+  document.getElementById("authorInput").value = author;
 }
 
-function sendWhatsApp() {
-  const msg = buildMessage();
-  window.open(
-    "https://wa.me/?text=" + encodeURIComponent(msg),
-    "_blank",
-    "noopener,noreferrer"
-  );
-}
-
-async function copyMessage() {
-  const msg = buildMessage();
+async function createCardBlob() {
+  document.body.classList.add("exporting");
+  const card = document.getElementById("captureCard");
   try {
-    await navigator.clipboard.writeText(msg);
-    alert("ಶ್ರೀ ನುಡಿ ಸಂದೇಶ ಕಾಪಿಯಾಗಿದೆ!");
-  } catch (e) {
-    prompt("ಈ ಸಂದೇಶವನ್ನು ಕಾಪಿ ಮಾಡಿ:", msg);
+    const canvas = await html2canvas(card, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: null
+    });
+    return await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  } finally {
+    document.body.classList.remove("exporting");
   }
 }
 
-async function nativeShare() {
-  const msg = buildMessage();
-  if (navigator.share) {
+async function shareCardImage() {
+  const blob = await createCardBlob();
+  if (!blob) {
+    alert("ಚಿತ್ರ ಸಿದ್ಧಪಡಿಸಲು ಆಗಲಿಲ್ಲ.");
+    return;
+  }
+
+  const file = new File([blob], "sri-nudi.png", { type: "image/png" });
+  const caption = "✦ ಶ್ರೀ ನುಡಿ ✦ — ಚಿನ್ವತ";
+
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
       await navigator.share({
         title: "ಶ್ರೀ ನುಡಿ",
-        text: msg
+        text: caption,
+        files: [file]
       });
       return;
     } catch (e) {}
   }
-  sendWhatsApp();
+
+  // ಡೆಸ್ಕ್‌ಟಾಪ್ / ನೇರ ಫೈಲ್ ಶೇರ್ ಬೆಂಬಲಿಸದಿದ್ದರೆ PNG ಡೌನ್‌ಲೋಡ್
+  triggerDownload(blob);
+  alert("ಚಿತ್ರ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ (sri-nudi.png). WhatsApp ತೆರೆದು ಕಳುಹಿಸಿ.");
+}
+
+async function downloadCardImage() {
+  const blob = await createCardBlob();
+  if (!blob) return;
+  triggerDownload(blob);
+}
+
+function triggerDownload(blob) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "sri-nudi.png";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 </script>
 
