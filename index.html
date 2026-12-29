@@ -96,14 +96,15 @@ body{
   margin-bottom:14px;
 }
 
+/* ಲೈಟ್ ಬ್ಯಾಕ್‌ಗ್ರೌಂಡ್ ಕಲರ್ */
 .badge{
-  background:#5c1a07;
-  color:#ffd76a;
+  background:#fff4d6;
+  color:#5c1a07;
   font-size:13px;
   font-weight:bold;
   padding:5px 12px;
   border-radius:999px;
-  border:1px solid #d49b27;
+  border:1.5px solid #d49b27;
 }
 
 .brand-wrap{
@@ -177,7 +178,6 @@ body{
   text-align:center;
 }
 
-/* ಚಿತ್ರ ತೆಗೆಯುವಾಗ ಕಟ್ ಆಗದಂತೆ ತೋರಿಸುವ div */
 .quote-render{
   display:none;
   font-size:19px;
@@ -228,7 +228,6 @@ body{
 
 <body>
 
-<!-- ಫೋಟೋ ಅಟಾಚ್ ಮಾಡುವ ಬಾಕ್ಸ್ (ಇದು ಚಿತ್ರದಲ್ಲಿ ಬರುವುದಿಲ್ಲ) -->
 <div class="controls">
   <label for="imgUrlInput">ಫೋಟೋ ಲಿಂಕ್ (ನೇರ .jpg/.png URL ಹಾಕಿ):</label>
   <div class="ctrl-row">
@@ -239,7 +238,6 @@ body{
   <input id="imgFileInput" type="file" accept="image/*" style="display:none" onchange="loadLocalPhoto(event)">
 </div>
 
-<!-- WhatsApp ಗೆ ಹೋಗುವ ಕಾರ್ಡ್ -->
 <div class="frame" id="captureCard">
   <div class="top-bar">
     <div class="badge" id="todayBadge">ಇಂದಿನ ನುಡಿ</div>
@@ -325,7 +323,7 @@ async function shareCardImage() {
   }
 
   const file = new File([blob], "sri-nudi.png", { type: "image/png" });
-  const caption = "✦ ಶ್ರೀ ನುಡಿ ✦ — ಚಿನ್ವತ";
+  const caption = "✦ ಶ್ರೀ ನುಡಿ ✦ — ಮಂಜುಳಾ ಸುನಿಲ್";
 
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
